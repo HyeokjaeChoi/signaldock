@@ -1,6 +1,6 @@
 # Build context is the repository root (docker-compose.yml sets it).
 # The server build reads ../gradle/libs.versions.toml and ../../generated/kotlin.
-FROM eclipse-temurin:21.0.12.1_1-jdk-noble@sha256:107215954359f1ab0be058a247d7c64ed6e69c71c1682d471d38ef751ec8e964 AS build
+FROM eclipse-temurin:21.0.13_9-jdk-noble@sha256:bc12ebd88ffa6dda0092940e179365b05aef8d813b867f9df5a1f168c9a44feb AS build
 WORKDIR /src
 COPY gradle/libs.versions.toml gradle/libs.versions.toml
 COPY generated/kotlin generated/kotlin
@@ -8,7 +8,7 @@ COPY server server
 WORKDIR /src/server
 RUN ./gradlew :app:installDist --no-daemon
 
-FROM eclipse-temurin:21.0.12.1_1-jre-noble@sha256:35501d3f93173b420ac9001658eb68157e813316b865087e345c187fca422c4c
+FROM eclipse-temurin:21.0.13_9-jre-noble@sha256:b4f9d2a0bc273417cf5219b7b832bbf0493ed500b7b57d5001d9f83374659060
 COPY --from=build /src/server/app/build/install/app /opt/signaldock
 # The jre-noble base ships libbrotli1 1.1.0-2build2 (CVE-2026-111497, HIGH, fixed in 1.1.0-2ubuntu0.1); it failed the
 # Trivy gate in demo-deploy run 40896676846. It also ships apt and libapt-pkg6.0t64 2.8.3 (CVE-2026-109518, HIGH, fixed in
