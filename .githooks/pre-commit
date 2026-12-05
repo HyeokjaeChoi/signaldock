@@ -1,5 +1,5 @@
 #!/bin/bash
+# Delegates to scripts/gate.sh so Git hooks and agent hooks share one gate definition.
 set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
-"$ROOT/scripts/check-repo-rules.sh"
-"$ROOT/scripts/check-shell-lint.sh"
+exec "$ROOT/scripts/gate.sh" fast
