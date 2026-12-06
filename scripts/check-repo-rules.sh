@@ -399,4 +399,12 @@ while IFS='|' read -r category pattern; do
   fi
 done <<< "$ios_reason_apis"
 
+# Claude Code guard hook regression suite: ensure bypass checks do not regress.
+if [ -x .claude/hooks/guard-bash.test.sh ]; then
+  if ! bash .claude/hooks/guard-bash.test.sh >/dev/null; then
+    echo "error: .claude/hooks/guard-bash.test.sh failed (run it to see the case)" >&2
+    fail=1
+  fi
+fi
+
 exit "$fail"
