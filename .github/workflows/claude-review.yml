@@ -45,7 +45,7 @@ jobs:
       CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
       TOOLS: "Read,Glob,Grep,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
       # Exact pin. Renovate raises it (.github/renovate.json5).
-      CLAUDE_CODE_VERSION: "2.1.325"
+      CLAUDE_CODE_VERSION: "2.1.358"
       PROMPT: |
         REPO: ${{ github.repository }}
         PR NUMBER: ${{ github.event.pull_request.number }}
